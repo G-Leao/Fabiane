@@ -1,0 +1,1 @@
+Coloque aqui as fotos do álbum (JPG, PNG ou WebP; de preferência até ~1600px de largura) e referencie em memories.js, ex.: "images/nosso-dia.jpg".

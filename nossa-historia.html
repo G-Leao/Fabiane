@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nossa história</title>
+<meta name="claude:search" content="Álbum romântico interativo em capítulos, no estilo de uma retrospectiva musical. Tem fotografias em colagem, quiz, linha do tempo, música e uma surpresa final, em preto e vinho.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#090405;--vinho:#430d1c;--rubro:#8c1c30;--osso:#f4eae5;--rosa:#c29297;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark;background:var(--preto)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--preto);color:var(--osso);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.11;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,.d{font-family:'Bodoni Moda',Georgia,serif;line-height:.98;font-weight:500}
+h2{font-size:clamp(2.7rem,13vw,6rem);margin-bottom:14px}
+section{position:relative;max-width:760px;margin:auto;padding:90px 22px;overflow:hidden}
+.cap{color:var(--rosa);font:italic 500 1.05rem 'Bodoni Moda',serif;margin-bottom:8px}
+button{font:600 1rem 'Instrument Sans',sans-serif;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--osso);outline-offset:3px}
+.btn{background:var(--osso);color:var(--preto);padding:15px 28px;border-radius:40px}
+.f{background:var(--vinho) center/cover;position:relative}
+.f img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.18) contrast(1.06)}
+figcaption{position:absolute;left:0;top:100%;padding-top:7px;font:italic .9rem 'Bodoni Moda',serif;color:var(--rosa);width:100%}
+#capa{height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:24px 22px 96px}
+#capa .f{position:absolute;inset:0;animation:zoom 14s ease-out both}
+#capa::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#090405f2 85%)}
+#capa>:not(.f){position:relative;z-index:1}
+h1{font-size:clamp(3.8rem,20vw,9rem);font-weight:800;margin-bottom:12px}
+#capa p{margin-bottom:22px}
+@keyframes zoom{from{transform:scale(1.18)}}
+.r{opacity:0;transition:opacity 1.25s ease,transform 1.3s cubic-bezier(.16,1,.3,1),clip-path 1.5s cubic-bezier(.16,1,.3,1)}
+.esq{transform:translateX(-60px) rotate(-7deg)}.dir{transform:translateX(60px) rotate(8deg)}.cortina{clip-path:inset(100% 0 0)}.foco{transform:scale(1.14)}
+.r.on{opacity:1;transform:rotate(var(--g,0deg));clip-path:inset(0)}
+section .cap,section h2,section [data-t]{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
+section .cap{transition-delay:.05s}section h2{transition-delay:.12s}section [data-t]{transition-delay:.2s}
+section.visivel .cap,section.visivel h2,section.visivel [data-t]{opacity:1;transform:translateY(0)}
+.par .f:nth-child(2),.pilha .f:nth-child(2){transition-delay:.14s}.pilha .f:nth-child(3){transition-delay:.28s}
+.a{width:78%;aspect-ratio:3/4}
+.pola{background:var(--osso);padding:10px 10px 46px;width:58%;margin:-34% 0 0 auto;aspect-ratio:4/5;--g:5deg;box-shadow:0 18px 40px #000c}
+.pola figcaption{top:auto;bottom:12px;text-align:center;color:var(--vinho)}
+.data{font-size:clamp(2.5rem,16vw,8rem);color:var(--rubro);margin:60px 0 0;white-space:nowrap}
+#momentos{background:var(--vinho);max-width:none}
+.col{max-width:720px;margin:auto}
+.cheia{margin:0 -22px;aspect-ratio:4/5}
+.par{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin:70px 0}
+.par .f{aspect-ratio:2/3}.par .f+.f{aspect-ratio:1;margin-top:45%;--g:-4deg}
+.pilha{height:125vw;max-height:800px}
+.pilha .f{position:absolute;border:6px solid var(--osso)}
+.big{font:800 italic clamp(8rem,52vw,22rem)/1 'Bodoni Moda',serif;text-align:center;background:center/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .1em}
+#quiz{min-height:100svh;text-align:left}
+#op button{display:block;width:100%;text-align:left;padding:17px 4px;border-bottom:1px solid #c2929766;font:500 1.35rem 'Bodoni Moda',serif;transition:background .3s,padding .3s}
+#op .ok{background:var(--osso);color:var(--preto);padding-left:16px}
+#op .no{background:var(--rubro);padding-left:16px;animation:t .4s}
+@keyframes t{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#q{font-size:2rem;margin:18px 0}#fb{min-height:3em;margin:16px 0;color:var(--rosa)}
+.conta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.conta b{font:800 clamp(5rem,34vw,13rem)/1 'Bodoni Moda',serif}
+.linha{margin-top:60px;border-left:1px solid #c2929755}
+.ev{padding:0 0 80px 24px;position:relative}
+.ev::before{content:"";position:absolute;left:-6px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--rubro)}
+.ev h3{font:500 1.7rem 'Bodoni Moda',serif}.ev .f{width:72%;aspect-ratio:5/4;margin-top:14px}
+.ev:nth-child(even) .f{margin-left:auto;width:58%;aspect-ratio:3/4;--g:4deg}
+#fim{text-align:center;padding-bottom:180px}
+#fim .f{aspect-ratio:9/14;margin:30px -22px;-webkit-mask:linear-gradient(#000 60%,transparent)}
+.chuva{position:fixed;z-index:30;top:-30vh;width:28vw;max-width:170px;aspect-ratio:3/4;border:5px solid var(--osso);animation:cai 4.5s ease-in forwards;pointer-events:none}
+@keyframes cai{to{transform:translateY(160vh) rotate(var(--g))}}
+#amor{position:fixed;inset:0;z-index:35;background:#430d1cf5;display:none;place-content:center;justify-items:center;gap:30px;padding:24px;text-align:center}
+#amor.aberto{display:grid;animation:amor-aparece .9s ease both}
+#amor.aberto [data-t="surpresa"]{animation:surpresa-aparece 1.3s .2s cubic-bezier(.16,1,.3,1) both}
+#amor.aberto #fechar{animation:surpresa-aparece .8s .65s cubic-bezier(.16,1,.3,1) both}
+@keyframes amor-aparece{from{opacity:0}to{opacity:1}}
+@keyframes surpresa-aparece{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(6px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+#player{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:12px;background:#090405e6;border:1px solid #c2929744;padding:8px 16px;border-radius:40px}
+#pp{width:34px;height:34px;border-radius:50%;background:var(--rubro)}
+.eq{display:flex;gap:2px;height:18px;align-items:flex-end}.eq i{width:3px;height:4px;background:var(--rosa)}
+.tocando .eq i{animation:eq .8s infinite alternate}.eq i:nth-child(2){animation-delay:.3s!important}.eq i:nth-child(3){animation-delay:.55s!important}
+@keyframes eq{to{height:18px}}
+#vol{width:90px;accent-color:var(--rosa)}
+.meio{text-align:center;min-height:80svh}
+#env{width:100%;max-width:340px;aspect-ratio:3/2;margin-top:30px;background:linear-gradient(160deg,transparent 49.6%,#6e1528 50%) left/50% 60% no-repeat,linear-gradient(200deg,transparent 49.6%,#6e1528 50%) right/50% 60% no-repeat,var(--rubro);display:inline-flex;align-items:flex-end;justify-content:center;padding:20px;box-shadow:0 20px 45px #000a}
+#papel{background:var(--osso);color:var(--vinho);padding:34px 24px;font-size:1.6rem;margin-top:30px;transform:rotate(-2deg);animation:sobe .8s both}
+@keyframes sobe{from{opacity:0;transform:translateY(50px) rotate(5deg)}}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.grade button{aspect-ratio:3/4;perspective:700px;padding:0}.grade button:nth-child(even){translate:0 30px}
+.vira{display:block;height:100%;position:relative;transform-style:preserve-3d;transition:transform .7s}.virado .vira{transform:rotateY(180deg)}
+.vira>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.verso{transform:rotateY(180deg);background:var(--osso);color:var(--vinho);display:grid;place-content:center;padding:14px;font:italic 1.25rem 'Bodoni Moda',serif}
+#motivo{font-size:2.3rem;min-height:5em;display:grid;place-content:center;margin:20px 0}
+#oculta{aspect-ratio:3/4;margin:24px 0;filter:blur(24px) brightness(.4);transition:filter 2s}#oculta.ver{filter:none;transition:filter .6s}
+#cora{width:100px;height:100px;border-radius:50%;background:var(--rubro);font-size:2.6rem;transition:transform 2s;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#cora.press{transform:scale(1.4)}
+#revelado{font-size:1.8rem;margin-top:34px;min-height:2em}
+#topo{position:fixed;z-index:20;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;max-width:500px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px 14px 10px 8px;background:#2a0a13f5;border-radius:12px;box-shadow:0 8px 24px #000a;overflow:hidden}
+#topo[hidden]{display:none}
+.disco{width:46px;height:46px;flex:none;border-radius:6px;overflow:hidden}
+.faixa{flex:1;min-width:0;line-height:1.25}.faixa>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.faixa small,.faixa span{font-size:.75rem;color:var(--rosa)}
+#barra{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--osso);transform-origin:left;transform:scaleX(0)}
+#topo.tocando .eq i{animation:eq .8s infinite alternate}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r,section .cap,section h2,section [data-t]{opacity:1;transform:none;clip-path:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="capa"><div class="f" data-f="0"></div><p class="cap">Nosso álbum</p><h1 data-t="titulo"></h1><p data-t="subtitulo"></p><button class="btn" id="start">▶ Dar o play</button></section>
+
+<section id="comeco">
+<p class="cap">Capítulo 1</p><h2>Como tudo começou</h2><p data-t="intro"></p>
+<div class="data d" data-t="dataInicio"></div>
+<figure class="f a r cortina" data-f="1" data-l="0"></figure>
+<figure class="f pola r dir" data-f="2" data-l="1"></figure>
+</section>
+
+<section id="carta" class="meio">
+<h2>Tem uma carta pra você</h2>
+<button id="env" aria-expanded="false"><span>Toque para abrir</span></button>
+<p id="papel" class="d" data-t="carta" hidden></p>
+</section>
+
+<section id="momentos"><div class="col">
+<p class="cap">Capítulo 2</p><h2>Nossos momentos</h2>
+<figure class="f cheia r foco" data-f="3"></figure>
+<p class="d r esq" style="font-size:2.4rem;margin-top:-30px;position:relative" data-t="frase"></p>
+<div class="par"><figure class="f r esq" data-f="4" data-l="2"></figure><figure class="f r dir" data-f="5" data-l="3"></figure></div>
+<div class="pilha">
+<figure class="f r esq" data-f="6" style="width:62%;height:32%;left:0;top:0;--g:-6deg"></figure>
+<figure class="f r dir" data-f="7" style="width:55%;height:34%;right:0;top:25%;--g:7deg"></figure>
+<figure class="f r cortina" data-f="8" style="width:70%;height:40%;left:8%;bottom:0;--g:-2deg"></figure>
+</div></div></section>
+
+<section id="virar" class="meio">
+<h2>Vire as fotos</h2><p>Cada uma guarda um segredo no verso.</p>
+<div class="grade"></div>
+</section>
+
+<section id="quiz">
+<p class="cap">Capítulo 3</p><h2>Você lembra?</h2>
+<p id="n"></p><p id="q" class="d" aria-live="polite"></p><div id="op"></div><p id="fb" aria-live="polite"></p><button class="btn" id="prox" hidden>Próxima</button>
+</section>
+
+<section id="motivos" class="meio">
+<h2>Por que você?</h2>
+<p id="motivo" class="d" aria-live="polite">Toque e descubra.</p>
+<button class="btn" id="mais">Me conta um motivo</button>
+</section>
+
+<section id="tempo">
+<p class="cap">Capítulo 4</p><h2>Nossa linha do tempo</h2>
+<div class="conta"><b id="dias">—</b><span id="diasTxt"></span></div>
+<div class="linha" id="linha"></div>
+<div class="big" data-bg="11">nós</div>
+</section>
+
+<section id="segurar" class="meio">
+<h2>Segure o coração</h2><p>Não solte até a foto aparecer.</p>
+<figure class="f" data-f="9" id="oculta"></figure>
+<button id="cora" aria-label="Segure para revelar a foto">♥</button>
+<p class="d" id="revelado" aria-live="polite"></p>
+</section>
+
+<section id="fim">
+<p class="cap">Capítulo final</p><h2>Continua…</h2>
+<figure class="f r foco" data-f="10"></figure>
+<p class="d" style="font-size:2rem;margin-bottom:30px" data-t="mensagem"></p>
+<button class="btn" id="surpresa">Tem mais uma coisa</button>
+</section>
+</main>
+<div id="amor" role="dialog" aria-modal="true"><p class="d" style="font-size:clamp(3rem,15vw,7rem)" data-t="surpresa"></p><button class="btn" id="fechar">Voltar ao álbum</button></div>
+<div id="topo" hidden><div class="disco f" data-f="0"></div><div class="faixa"><small>Tocando agora</small><b data-t="musicaNome"></b><span data-t="artista"></span></div><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><div id="barra"></div></div>
+<div id="player"><button id="pp" aria-label="Tocar ou pausar">❚❚</button><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><input id="vol" type="range" min="0" max="1" step=".05" value=".6" aria-label="Volume"></div>
+
+<script>
+/* ========= EDITE SÓ AQUI ========= */
+const CONFIG={
+ titulo:"Nós dois",
+ subtitulo:"Uma história em cinco capítulos.",
+ intro:"Antes de ser nós, foram olhares, sustos e uma chuva.",
+ dataInicio:"19/08/2026",
+ inicioISO:"2026-08-19",
+ frase:"Os dias comuns viraram os meus favoritos.",
+ mensagem:"De todas as histórias, a minha preferida é a que ainda estamos escrevendo.",
+ surpresa:"Eu escolho você. De novo.",
+ carta:"Meu amor, escrevi isso para você lembrar que cada dia ao seu lado vale a pena.",
+ versos:["Um dia Feliz .","Seu sorriso aqui.","Eu faria tudo de novo.","Meu lugar favorito."],
+ motivos:["Porque você me faz rir.","Porque com você eu fico em paz.","Porque você acredita em mim.","Porque até o silêncio é bom.","Porque é você."],
+ revelado:"É você que eu quero.",
+ musicaNome:"Nossa história",  // nome que aparece no topo
+ artista:"Nós dois",
+ musica:"assets/musica.mp3",                 // arquivo MP3 (data URI ou caminho); vazio = som provisório
+ fotos:[
+  "images/capa-praia-caverna.jpg",
+  "images/pedido-oficial.jpg",
+  "images/bilhete-desenho.jpg",
+  "images/mirante-praia.jpg",
+  "images/restaurante-comida.jpg",
+  "images/mesa-careta.jpg",
+  "images/parque-noite.jpg",
+  "images/tunel-azul.jpg",
+  "images/espelho-girassois.jpg",
+  "images/primeiro-eu-te-amo.jpg",
+  "images/pedido-oficial.jpg",
+  "images/dia-de-skincare.jpg"
+ ], // fotos, na ordem em que aparecem
+ legendas:["Primeiro registro","Bilhetinho ","Lembrança","Lembrança"],
+ quizDeExemplo:true,        // mude para false ao preencher
+ perguntas:[               // correta: 0 = primeira alternativa
+  ["Quando foi o nosso primeiro beijo?",["03/06/2026","19/08/2026","29/05/2026"],0],
+  ["Quando foi nossa primeira viagem?",["03/10/2026","19/10/2026","24/10/2026"],2],
+  ["Quando foi nossa primeira conexão?",["30/06/2026","19/08/2026","10/06/2026"],0]],
+ linha:[["Data","O dia em que Começamos",1],["Data","Um momento especial",4],["Data","Um sonho realizado",7],["Data","Um dia que não esqueço",5]]
+};
+/* ================================= */
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+function foto(i){
+ if(CONFIG.fotos[i])return CONFIG.fotos[i];
+ const c=["#8c1c30","#6b2b35","#a1565a","#54101f"][i%4];
+ return "data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><radialGradient id="g" cx=".7" cy=".3" r="1"><stop stop-color="#e2ab95"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="#14060a"/></radialGradient></defs><path fill="url(#g)" d="M0 0h300v400H0z"/><g fill="#12060a"><circle cx="118" cy="180" r="34"/><circle cx="180" cy="200" r="30"/><path d="M60 400q0-190 70-180 40 20 40 180zM140 400q0-170 55-168 55 20 55 168z"/></g><text x="150" y="40" fill="#f4eae5" font-family="serif" font-size="17" text-anchor="middle">sua foto ${i+1}</text></svg>`);
+}
+$$('[data-t]').forEach(e=>e.textContent=CONFIG[e.dataset.t]);
+$('#linha').innerHTML=CONFIG.linha.map(()=>'<div class="ev"><p class="cap"></p><h3></h3><figure class="f r cortina"></figure></div>').join('');
+$$('.ev').forEach((e,i)=>{const [d,t,f]=CONFIG.linha[i];e.querySelector('p').textContent=d;e.querySelector('h3').textContent=t;e.querySelector('figure').dataset.f=f});
+CONFIG.versos.forEach((v,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Virar foto '+(i+1));b.innerHTML=`<span class="vira"><span class="f" data-f="${[2,4,6,8][i%4]}"></span><span class="verso"></span></span>`;const s=b.querySelector('.verso');s.textContent=v;s.setAttribute('aria-hidden','true');b.onclick=()=>s.setAttribute('aria-hidden',!b.classList.toggle('virado'));$('.grade').append(b)});
+$('#env').onclick=()=>{$('#env').hidden=true;$('#papel').hidden=false};
+let m=0;$('#mais').onclick=()=>{$('#motivo').textContent=CONFIG.motivos[m++%CONFIG.motivos.length];$('#mais').textContent="Mais um"};
+let espera;const cora=$('#cora');
+const aperta=()=>{if(espera)return;cora.classList.add('press');espera=setTimeout(()=>{$('#oculta').classList.add('ver');$('#revelado').textContent=CONFIG.revelado;navigator.vibrate?.(200)},2000)};
+const solta=()=>{clearTimeout(espera);espera=null;cora.classList.remove('press')};
+cora.onpointerdown=aperta;cora.onpointerup=cora.onpointercancel=cora.onpointerleave=cora.onblur=solta;
+cora.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();aperta()}};cora.onkeyup=solta;cora.oncontextmenu=e=>e.preventDefault();
+$$('[data-f]').forEach(e=>{const im=new Image();im.src=foto(+e.dataset.f);im.alt="Foto do casal "+(+e.dataset.f+1);im.loading="lazy";e.append(im);
+ if(e.dataset.l){const c=document.createElement('figcaption');c.textContent=CONFIG.legendas[e.dataset.l];e.append(c)}});
+$$('[data-bg]').forEach(e=>e.style.backgroundImage=`url("${foto(+e.dataset.bg)}")`);
+if(CONFIG.inicioISO){const d=Math.floor((Date.now()-new Date(CONFIG.inicioISO+"T00:00"))/864e5);$('#dias').textContent=d;$('#diasTxt').textContent="dias juntos"}
+else $('#diasTxt').textContent="dias juntos (falta a data)";
+const io=new IntersectionObserver(es=>es.forEach(x=>{
+ // observa o pai: elementos recortados não disparam o observer
+ if(x.target.matches('section')){if(x.isIntersecting)x.target.classList.add('visivel');else if(x.boundingClientRect.top>0)x.target.classList.remove('visivel')}
+ x.target.querySelectorAll(':scope>.r').forEach(el=>{if(x.isIntersecting)el.classList.add('on');else if(x.boundingClientRect.top>0)el.classList.remove('on')})}),{threshold:0,rootMargin:"0px 0px -15% 0px"});
+new Set([...$$('.r')].map(e=>e.parentElement).concat([...$$('section')])).forEach(p=>io.observe(p));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>requestAnimationFrame(()=>{
+ $('#capa .f').style.translate=`0 ${scrollY*.3}px`;
+ $$('.data,.big').forEach(e=>e.style.translate=`${(e.getBoundingClientRect().top-innerHeight/2)*.08}px 0`)}),{passive:true});
+
+let q=0,pontos=0;
+function pergunta(){
+ const [t,ops,certa]=CONFIG.perguntas[q];
+ $('#n').textContent=`${q+1} de ${CONFIG.perguntas.length}`+(CONFIG.quizDeExemplo?" (respostas de exemplo)":"");
+ $('#q').textContent=t;$('#fb').textContent="";$('#prox').hidden=true;$('#op').innerHTML="";
+ ops.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{
+  const bs=$$('#op button');bs.forEach(x=>x.disabled=true);bs[certa].className='ok';
+  if(i===certa){pontos++;$('#fb').textContent="Você lembrou."}else{b.className='no';$('#fb').textContent="Quase. A certa está destacada."}
+  $('#prox').hidden=false;$('#prox').textContent=q===CONFIG.perguntas.length-1?"Ver resultado":"Próxima"};$('#op').append(b)})
+}
+$('#prox').onclick=()=>{
+ if(q<0){q=0;pontos=0;return pergunta()}
+ if(++q<CONFIG.perguntas.length)return pergunta();
+ const t=CONFIG.perguntas.length;$('#n').textContent="Resultado";$('#q').textContent=`${pontos} de ${t}`;$('#op').innerHTML="";
+ $('#fb').textContent=pontos===t?"Memória impecável.":pontos>t/2?"Você guardou muita coisa nossa.":"Boa desculpa para reviver tudo juntos.";
+ $('#prox').textContent="Jogar de novo";q=-1};
+pergunta();
+
+let audio,ctx,ganho,tocando=false;
+function iniciar(){
+ if(audio||ctx)return;
+ if(CONFIG.musica){audio=new Audio(CONFIG.musica);audio.loop=true;return}
+ const C=window.AudioContext||window.webkitAudioContext;ctx=new C();ganho=ctx.createGain();ganho.connect(ctx.destination);
+ [146.8,220,277.2,370].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),l=ctx.createOscillator(),a=ctx.createGain();
+  o.frequency.value=f;g.gain.value=.04;l.frequency.value=.07+i*.04;a.gain.value=.03;l.connect(a);a.connect(g.gain);o.connect(g);g.connect(ganho);o.start();l.start()});
+}
+function volume(){const v=+$('#vol').value;if(audio)audio.volume=v;if(ganho)ganho.gain.value=v}
+function tocar(s){tocando=s;iniciar();volume();
+ if(audio)s?audio.play().catch(()=>tocar(false)):audio.pause();else s?ctx.resume():ctx.suspend();
+ $('#topo').classList.toggle('tocando',s);$('#player').classList.toggle('tocando',s);$('#pp').textContent=s?"❚❚":"▶"}
+let seg=0;setInterval(()=>{if(!tocando)return;seg+=.5;
+ const p=audio&&audio.duration?audio.currentTime/audio.duration:(seg%180)/180;$('#barra').style.transform=`scaleX(${p})`},500);
+$('#start').onclick=()=>{$('#topo').hidden=false;$('#player').style.display='flex';tocar(true);$('#comeco').scrollIntoView({behavior:'smooth'})};
+$('#pp').onclick=()=>tocar(!tocando);$('#vol').oninput=volume;
+$('#surpresa').onclick=()=>{
+ for(let i=0;i<14;i++){const d=document.createElement('div');d.className='chuva f';d.style.cssText=`left:${Math.random()*75}vw;animation-delay:${i*.18}s;--g:${Math.random()*60-30}deg;background-image:url("${foto(i%11)}")`;document.body.append(d);setTimeout(()=>d.remove(),8000)}
+ setTimeout(()=>{$('#amor').classList.add('aberto');$('#fechar').focus()},3200)};
+$('#fechar').onclick=()=>$('#amor').classList.remove('aberto');
+</script>
+</body>
+</html>
