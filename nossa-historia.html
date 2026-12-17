@@ -96,6 +96,52 @@ section.visivel .cap,section.visivel h2,section.visivel [data-t]{opacity:1;trans
 #topo.tocando .eq i{animation:eq .8s infinite alternate}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r,section .cap,section h2,section [data-t]{opacity:1;transform:none;clip-path:none}}
 </style>
+<style>
+/* ===== animações e toque ===== */
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,#pp{transition:scale .25s cubic-bezier(.3,1.6,.5,1)}.btn:active,#pp:active,#env:active,.grade button:active,#op button:active{scale:.95}
+@media(max-width:600px){.esq{transform:translateX(-34px) rotate(-6deg)}.dir{transform:translateX(34px) rotate(6deg)}.r{transition-duration:.9s,1.1s,1.2s}}
+.r.on img{animation:respira 7s cubic-bezier(.2,.6,.2,1) both}@keyframes respira{from{scale:1.14}}
+.lt{display:inline-block;font-style:normal}.pal{display:inline-block;white-space:nowrap}
+#capa.visivel .lt{animation:letra 1.1s calc(.25s + var(--i)*75ms) cubic-bezier(.16,1,.3,1) both}
+@keyframes letra{from{opacity:0;translate:0 .5em;rotate:9deg}}
+#capa.visivel .btn{animation:surge .9s 1.1s both}@keyframes surge{from{opacity:0;translate:0 24px}}
+.w{display:inline-block;animation:palavra .7s calc(var(--i)*70ms) cubic-bezier(.16,1,.3,1) both}
+@keyframes palavra{from{opacity:0;translate:0 14px;filter:blur(5px)}}
+#env{position:relative;perspective:700px}#env[hidden],#vol[hidden]{display:none}
+#env::before{content:"";position:absolute;inset:0 0 40%;background:#a32740;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s cubic-bezier(.6,0,.3,1)}
+#env::after{content:"♥";position:absolute;left:calc(50% - 24px);top:calc(60% - 24px);width:48px;height:48px;line-height:48px;border-radius:50%;background:var(--osso);color:var(--rubro);font-size:1.4rem;animation:bate 1.6s infinite;transition:opacity .3s,scale .3s}
+#env span{position:relative}
+#env.abrindo{animation:sai .35s .7s forwards}#env.abrindo::before{transform:rotateX(180deg)}#env.abrindo::after{opacity:0;scale:1.8;animation:none}
+@keyframes sai{to{opacity:0;translate:0 30px}}
+@keyframes bate{10%,30%{scale:1.14}20%{scale:1}}
+.grade button{transition:scale .25s}.vira{transition:transform .8s cubic-bezier(.3,1.35,.5,1)}
+#virar.visivel .grade button{animation:surge .8s both}#virar.visivel .grade button:nth-child(2){animation-delay:.12s}#virar.visivel .grade button:nth-child(3){animation-delay:.24s}#virar.visivel .grade button:nth-child(4){animation-delay:.36s}
+#virar.visivel .grade button:first-child:not(.virado) .vira{animation:espia 1.4s 1.3s ease-in-out}
+@keyframes espia{35%{transform:rotateY(32deg)}65%{transform:rotateY(-6deg)}}
+#op button{animation:entra .55s both}#op button:nth-child(2){animation-delay:.08s}#op button:nth-child(3){animation-delay:.16s}
+#op button.ok{animation:pulsa .5s}#op button.no{animation:t .4s}
+@keyframes entra{from{opacity:0;translate:28px 0}}@keyframes pulsa{50%{scale:1.04}}
+.linha{position:relative;border-color:#c2929733}
+.linha::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--rosa);transform-origin:top;transform:scaleY(var(--p,0))}
+.ev::before{z-index:1;transition:scale .5s cubic-bezier(.3,2,.5,1),background .4s,box-shadow .4s}
+.ev.passou::before{scale:1.4;background:var(--osso);box-shadow:0 0 0 6px #8c1c3088}
+.ev h3{transition:opacity .7s,translate .9s cubic-bezier(.16,1,.3,1);opacity:0;translate:24px 0}.ev.passou h3{opacity:1;translate:none}
+#oculta,#oculta.ver{filter:none;transition:none;overflow:hidden}
+#oculta img{filter:blur(18px) brightness(.4);scale:1.12}
+#oculta img.nitida{position:absolute;inset:0;filter:sepia(.18) contrast(1.06);scale:1;clip-path:circle(0% at 50% 100%);transition:clip-path .5s}
+#oculta.segurando .nitida{clip-path:circle(130% at 50% 100%);transition:clip-path 2s linear}
+#oculta.ver .nitida{clip-path:circle(150% at 50% 100%)}
+#cora{position:relative;animation:bate 1.6s infinite}#cora.press{animation:none}
+#cora::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--rosa);opacity:0;animation:onda 1.6s infinite}
+#cora.press::after{animation-duration:.6s}@keyframes onda{from{opacity:.8}to{opacity:0;scale:1.7}}
+.voa{position:fixed;z-index:45;pointer-events:none;color:var(--rosa);translate:-50% -50%;animation:voa 1.2s cubic-bezier(.15,.7,.4,1) both}
+@keyframes voa{from{opacity:1;scale:.3}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--g))}}
+#topo:not([hidden]){animation:desce .8s cubic-bezier(.16,1,.3,1) both}@keyframes desce{from{opacity:0;translate:0 -120%}}
+#player{animation:surge .8s .15s both}
+#amor.saindo{animation:sai-amor .45s forwards}@keyframes sai-amor{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important;transition:none!important}.ev h3{opacity:1;translate:none}}
+</style>
 </head>
 <body>
 <main>
@@ -178,12 +224,12 @@ const CONFIG={
  mensagem:"De todas as histórias, a minha preferida é a que ainda estamos escrevendo.",
  surpresa:"Eu escolho você. De novo.",
  carta:"Meu amor, escrevi isso para você lembrar que cada dia ao seu lado vale a pena.",
- versos:["Um dia Feliz .","Seu sorriso aqui.","Eu faria tudo de novo.","Meu lugar favorito."],
+ versos:["Uma Memória fofa.","Eu faria tudo de novo.","Meu porto seguro.","Minha princesa."],
  motivos:["Porque você me faz rir.","Porque com você eu fico em paz.","Porque você acredita em mim.","Porque até o silêncio é bom.","Porque é você."],
  revelado:"É você que eu quero.",
  musicaNome:"Nossa história",  // nome que aparece no topo
  artista:"Nós dois",
- musica:"assets/musica.mp3",                 // arquivo MP3 (data URI ou caminho); vazio = som provisório
+ musica:"assets/Musica.mp3",                 // arquivo MP3 (data URI ou caminho); vazio = som provisório
  fotos:[
   "images/capa-praia-caverna.jpg",
   "images/pedido-oficial.jpg",
@@ -204,7 +250,7 @@ const CONFIG={
   ["Quando foi o nosso primeiro beijo?",["03/06/2026","19/08/2026","29/05/2026"],0],
   ["Quando foi nossa primeira viagem?",["03/10/2026","19/10/2026","24/10/2026"],2],
   ["Quando foi nossa primeira conexão?",["30/06/2026","19/08/2026","10/06/2026"],0]],
- linha:[["Data","O dia em que Começamos",1],["Data","Um momento especial",4],["Data","Um sonho realizado",7],["Data","Um dia que não esqueço",5]]
+ linha:[["Data","O dia em que Começamos",1],["Data","Um momento especial",4],["Data","Um sonho realizado",7],["Data","Um dia que não esqueço",0]]
 };
 /* ================================= */
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -234,10 +280,6 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{
  if(x.target.matches('section')){if(x.isIntersecting)x.target.classList.add('visivel');else if(x.boundingClientRect.top>0)x.target.classList.remove('visivel')}
  x.target.querySelectorAll(':scope>.r').forEach(el=>{if(x.isIntersecting)el.classList.add('on');else if(x.boundingClientRect.top>0)el.classList.remove('on')})}),{threshold:0,rootMargin:"0px 0px -15% 0px"});
 new Set([...$$('.r')].map(e=>e.parentElement).concat([...$$('section')])).forEach(p=>io.observe(p));
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>requestAnimationFrame(()=>{
- $('#capa .f').style.translate=`0 ${scrollY*.3}px`;
- $$('.data,.big').forEach(e=>e.style.translate=`${(e.getBoundingClientRect().top-innerHeight/2)*.08}px 0`)}),{passive:true});
-
 let q=0,pontos=0;
 function pergunta(){
  const [t,ops,certa]=CONFIG.perguntas[q];
@@ -276,6 +318,47 @@ $('#surpresa').onclick=()=>{
  for(let i=0;i<14;i++){const d=document.createElement('div');d.className='chuva f';d.style.cssText=`left:${Math.random()*75}vw;animation-delay:${i*.18}s;--g:${Math.random()*60-30}deg;background-image:url("${foto(i%11)}")`;document.body.append(d);setTimeout(()=>d.remove(),8000)}
  setTimeout(()=>{$('#amor').classList.add('aberto');$('#fechar').focus()},3200)};
 $('#fechar').onclick=()=>$('#amor').classList.remove('aberto');
+</script>
+<script>
+/* ===== animações e toque ===== */
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function coracoes(el,n=14){if(calmo)return;const r=el.getBoundingClientRect();
+ for(let i=0;i<n;i++){const h=document.createElement('i'),a=Math.PI*2*i/n,d=60+Math.random()*80;h.className='voa';h.textContent='♥';
+ h.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;font-size:${12+Math.random()*16}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-40}px;--g:${Math.random()*80-40}deg`;
+ document.body.append(h);setTimeout(()=>h.remove(),1300)}}
+function palavras(el,t){el.setAttribute('aria-label',t);el.replaceChildren(...t.split(' ').flatMap((p,i)=>{const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i);s.textContent=p;return[s,' ']}))}
+// título letra por letra
+{const h=$('h1');let i=0;h.setAttribute('aria-label',CONFIG.titulo);h.innerHTML='';
+ CONFIG.titulo.split(' ').forEach(p=>{const w=document.createElement('span');w.className='pal';for(const c of p){const l=document.createElement('i');l.className='lt';l.textContent=c;l.style.setProperty('--i',i++);w.append(l)}h.append(w,' ')})}
+// carta
+$('#env').onclick=()=>{const e=$('#env');if(e.classList.contains('abrindo'))return;e.classList.add('abrindo');e.setAttribute('aria-expanded','true');
+ setTimeout(()=>{e.hidden=true;$('#papel').hidden=false;palavras($('#papel'),CONFIG.carta)},calmo?0:1050)};
+// motivos
+$('#mais').addEventListener('click',()=>{palavras($('#motivo'),$('#motivo').textContent);coracoes($('#mais'),10)});
+// quiz
+$('#op').addEventListener('click',e=>{if(e.target.classList.contains('ok'))coracoes(e.target)});
+new MutationObserver(()=>$('#q').animate?.([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:calmo?0:500,easing:'ease-out'})).observe($('#q'),{childList:true});
+// segurar o coração
+{const o=$('#oculta'),n=o.querySelector('img').cloneNode();n.className='nitida';n.alt='';o.append(n);
+ const on=()=>o.classList.add('segurando'),off=()=>o.classList.remove('segurando');
+ cora.addEventListener('pointerdown',on);cora.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')on()});
+ ['pointerup','pointercancel','pointerleave','blur','keyup'].forEach(t=>cora.addEventListener(t,off));
+ let feito;new MutationObserver(()=>{if(!feito&&o.classList.contains('ver')){feito=1;coracoes(cora,22)}}).observe(o,{attributeFilter:['class']})}
+// contador de dias
+{const b=$('#dias'),fim=+b.textContent;if(fim>0&&!calmo){const ob=new IntersectionObserver(([x])=>{if(!x.isIntersecting)return;ob.disconnect();let t0;
+ const passo=t=>{t0??=t;const p=Math.min((t-t0)/1600,1);b.textContent=Math.round(fim*(1-(1-p)**3));if(p<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)});ob.observe(b)}}
+// rolagem: um único cálculo por quadro
+let marcado;function rolar(){marcado=false;const h=innerHeight,l=$('#linha'),r=l.getBoundingClientRect();
+ l.style.setProperty('--p',Math.max(0,Math.min(1,(h*.7-r.top)/r.height)));
+ $$('.ev').forEach(e=>e.classList.toggle('passou',e.getBoundingClientRect().top<h*.7));
+ if(calmo)return;if(scrollY<h)$('#capa .f').style.translate=`0 ${scrollY*.3}px`;
+ $$('.data,.big').forEach(e=>{const t=e.getBoundingClientRect().top;if(t>-h&&t<h*2)e.style.translate=`${(t-h/2)*.06}px 0`})}
+addEventListener('scroll',()=>{if(!marcado){marcado=true;requestAnimationFrame(rolar)}},{passive:true});rolar();
+// fechar surpresa com suavidade
+$('#surpresa').addEventListener('click',()=>setTimeout(()=>coracoes($('#amor p'),24),3600));
+$('#fechar').onclick=()=>{const a=$('#amor');a.classList.add('saindo');setTimeout(()=>a.classList.remove('aberto','saindo'),calmo?0:450)};
+// iPhone não permite mudar o volume pela página
+{const t=new Audio();t.volume=.5;if(t.volume!==.5)$('#vol').hidden=true}
 </script>
 </body>
 </html>
